@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu 21 - To-Do List jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .todo-container {
+      background: #fff;
+      width: 420px;
+      padding: 30px 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 26px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      text-align: center;
+      color: #636e72;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    #newTask {
+      width: 80%;
+      padding: 10px 14px;
+      border: 2px solid #0984e3;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    #newTask:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 5px rgba(108, 92, 231, 0.3);
+    }
+
+    #addBtn {
+      border: none;
+      background: #6c5ce7;
+      color: white;
+      padding: 0 16px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    #addBtn:hover {
+      background: #4834d4;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #dfe6e9;
+      color: #2d3436;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    li:hover {
+      background: #b2bec3;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: #636e72;
+      background: #b2bec3;
+    }
+
+    .remove {
+      background: transparent;
+      border: none;
+      color: #d63031;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .remove:hover {
+      transform: scale(1.2);
+      color: #ff7675;
+    }
+
+    .check {
+      color: #00b894;
+      margin-right: 8px;
+      visibility: hidden;
+    }
+
+    li.completed .check {
+      visibility: visible;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="todo-container">
+    <h1><i class="fa-solid fa-list-check"></i> WORK TO-DOs</h1>
+    <p>Thêm công việc, đánh dấu hoàn thành hoặc xóa khi không cần.</p>
+
+    <div class="input-group">
+      <input type="text" id="newTask" placeholder="Nhập công việc...">
+      <button id="addBtn"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <ul id="taskList">
+      <li><span><i class="fa-solid fa-check check"></i>Làm bài tập Lập trình C</span><button class="remove"><i class="fa-solid fa-xmark"></i></button></li>
+      <li><span><i class="fa-solid fa-check check"></i>Học jQuery nâng cao</span><button class="remove"><i class="fa-solid fa-xmark"></i></button></li>
+    </ul>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#addBtn").click(function() {
+        let task = $("#newTask").val().trim();
+        if (task !== "") {
+          $("#taskList").append(`
+            <li><span><i class="fa-solid fa-check check"></i>${task}</span>
+            <button class="remove"><i class="fa-solid fa-xmark"></i></button></li>
+          `);
+          $("#newTask").val("");
+        }
+      });
+
+      $("#newTask").keypress(function(e) {
+        if (e.which === 13) $("#addBtn").click();
+      });
+
+      $(document).on("click", "#taskList li", function(e) {
+        if (!$(e.target).hasClass("remove")) {
+          $(this).toggleClass("completed");
+        }
+      });
+
+      $(document).on("click", ".remove", function(e) {
+        e.stopPropagation();
+        $(this).parent().fadeOut(300, function() {
+          $(this).remove();
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

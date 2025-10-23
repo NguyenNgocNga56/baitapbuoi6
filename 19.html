@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mua vé xem phim</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f7f9ff;
+      padding: 40px;
+    }
+    .container {
+      width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 10px;
+    }
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 25px;
+      background: #ecf7ff;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Mua vé xem phim</h2>
+
+    <label>Ngày chiếu</label>
+    <input type="date" id="ngayChieu">
+
+    <label>Phim</label>
+    <select id="phim">
+      <option value="">-- Chọn phim --</option>
+      <option value="45000">Phim Mai</option>
+      <option value="50000">Phim Tee Yod</option>
+      <option value="55000">Phim Marvel</option>
+    </select>
+
+    <label>Suất chiếu</label>
+    <select id="suatChieu">
+      <option value="">-- Chọn suất chiếu --</option>
+      <option value="1">8h - 12h</option>
+      <option value="1.1">13h - 16h</option>
+      <option value="1.2">17h - 20h</option>
+      <option value="1.3">21h - 23h</option>
+    </select>
+
+    <label>Phòng chiếu</label>
+    <select id="phongChieu">
+      <option value="">-- Chọn phòng --</option>
+      <option value="10000">Phòng Thường</option>
+      <option value="20000">Phòng VIP</option>
+    </select>
+
+    <label>Chọn chỗ ngồi</label>
+    <select id="choNgoi" multiple>
+      <option value="G01">Ghế 01</option>
+      <option value="G02">Ghế 02</option>
+      <option value="G03">Ghế 03</option>
+      <option value="G04">Ghế 04</option>
+    </select>
+
+    <button id="muaVe">Mua vé</button>
+
+    <div class="result" id="ketQua"></div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#muaVe").click(function() {
+        const ngay = $("#ngayChieu").val();
+        const phimGia = $("#phim").val();
+        const phimTen = $("#phim option:selected").text();
+        const suatHeSo = parseFloat($("#suatChieu").val());
+        const suatTen = $("#suatChieu option:selected").text();
+        const phongGia = $("#phongChieu").val();
+        const phongTen = $("#phongChieu option:selected").text();
+        const gheDaChon = $("#choNgoi").val();
+
+        if (!ngay || !phimGia || !suatHeSo || !phongGia || !gheDaChon) {
+          alert("Vui lòng chọn đầy đủ thông tin!");
+          return;
+        }
+
+        const tongTien = (parseInt(phimGia) + parseInt(phongGia)) * suatHeSo * gheDaChon.length;
+
+        let kq = `
+          <h3>Thông tin vé</h3>
+          <p><b>Ngày chiếu:</b> ${ngay}</p>
+          <p><b>Phim:</b> ${phimTen}</p>
+          <p><b>Suất chiếu:</b> ${suatTen}</p>
+          <p><b>Phòng chiếu:</b> ${phongTen}</p>
+          <p><b>Ghế đã chọn:</b> ${gheDaChon.join(", ")}</p>
+          <h4>Tổng tiền: ${tongTien.toLocaleString()} đ</h4>
+        `;
+        $("#ketQua").html(kq);
+      });
+    });
+  </script>
+
+</body>
+</html>

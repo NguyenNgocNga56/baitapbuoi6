@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu 22 - Form Đăng ký CV</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #FECACA;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #fff;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    #skills {
+      margin-top: 10px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .skill-row input[type="text"] {
+      flex: 2;
+    }
+
+    .skill-row input[type="range"] {
+      flex: 3;
+    }
+
+    button {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #b91c1c;
+    }
+
+    #output {
+      display: none;
+      background: #fff;
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    #output h3 {
+      margin-top: 10px;
+      color: #333;
+    }
+
+    #output img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .output-skill {
+      margin: 8px 0;
+      text-align: left;
+    }
+
+    .skill-bar {
+      height: 10px;
+      background: #eee;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .skill-level {
+      height: 10px;
+      background: #16a34a;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Đăng ký CV</h2>
+
+  <form id="cvForm">
+    <label>Họ và tên:</label>
+    <input type="text" id="name" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Giới tính:</label>
+    <select id="gender">
+      <option value="">-- Chọn giới tính --</option>
+      <option>Nam</option>
+      <option>Nữ</option>
+      <option>Khác</option>
+    </select>
+
+    <label>Địa chỉ:</label>
+    <input type="text" id="address">
+
+    <label>Ảnh đại diện:</label>
+    <input type="file" id="avatar" accept="image/*">
+
+    <label>Kỹ năng:</label>
+    <div id="skills">
+      <div class="skill-row">
+        <input type="text" class="skill-name" placeholder="Tên kỹ năng">
+        <input type="range" class="skill-range" min="0" max="100" step="10" value="50">
+      </div>
+    </div>
+
+    <button type="button" id="addSkill">Thêm kỹ năng</button>
+    <button type="submit">Đăng ký</button>
+  </form>
+
+  <div id="output">
+    <img id="preview" src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Avatar">
+    <h3 id="outName"></h3>
+    <p id="outEmail"></p>
+    <p id="outGender"></p>
+    <p id="outAddress"></p>
+    <h4 style="margin-top:15px;">Kỹ năng</h4>
+    <div id="outSkills"></div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#addSkill").click(function() {
+        $("#skills").append(`
+          <div class="skill-row">
+            <input type="text" class="skill-name" placeholder="Tên kỹ năng">
+            <input type="range" class="skill-range" min="0" max="100" step="10" value="50">
+          </div>
+        `);
+      });
+
+      $("#avatar").change(function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            $("#preview").attr("src", ev.target.result);
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      $("#cvForm").submit(function(e) {
+        e.preventDefault();
+
+        $("#outName").text($("#name").val());
+        $("#outEmail").text("📧 " + $("#email").val());
+        $("#outGender").text("👤 " + $("#gender").val());
+        $("#outAddress").text("📍 " + $("#address").val());
+
+        let skillsHTML = "";
+        $(".skill-row").each(function() {
+          const name = $(this).find(".skill-name").val();
+          const level = $(this).find(".skill-range").val();
+          if (name.trim() !== "") {
+            skillsHTML += `
+              <div class="output-skill">
+                <strong>${name}</strong>
+                <div class="skill-bar">
+                  <div class="skill-level" style="width:${level}%;"></div>
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        $("#outSkills").html(skillsHTML);
+        $("#output").slideDown();
+        $("html, body").animate({ scrollTop: $("#output").offset().top }, 600);
+      });
+    });
+  </script>
+
+</body>
+</html>
